@@ -1,5 +1,7 @@
 # Work Email Waterfall MCP Server
 
+[![Glama score](https://glama.ai/mcp/servers/mambalabsdev/mcp-email-waterfall-orchestrator/badges/score.svg)](https://glama.ai/mcp/servers/mambalabsdev/mcp-email-waterfall-orchestrator)
+
 [![npm](https://img.shields.io/npm/v/@mambalabsdev/mcp-email-waterfall-orchestrator)](https://www.npmjs.com/package/@mambalabsdev/mcp-email-waterfall-orchestrator)
 [![MCP](https://img.shields.io/badge/MCP-server-blue)](https://modelcontextprotocol.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
