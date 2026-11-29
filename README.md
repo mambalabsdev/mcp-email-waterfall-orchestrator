@@ -74,7 +74,7 @@ Price per event on the Apify FREE plan, from the live pricing record; paid Apify
 | --- | --- |
 | Actor Start (`apify-actor-start`) | 0.00005 |
 | Email Search Submitted (`email-search-submitted`) | 0.003 |
-| Email Found (`email-found`) | 0.02 |
+| Email Found (`email-found`) | 0.004 |
 
 ## Also available
 
