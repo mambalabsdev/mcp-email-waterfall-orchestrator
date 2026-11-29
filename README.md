@@ -39,6 +39,9 @@ Verification runs after **each** finder that returns an address, not once at the
 | Input | Type | Notes |
 |---|---|---|
 | `contacts` | object[] | One object per person. Any of `full_name`, `first_name`, `last_name`, `company_domain`, `company_name`, `linkedin_url`, `email`. A single contact is an array of one. |
+| `contacts_dataset_id` | string | Optional. An Apify dataset whose items carry full_name, first_name and last_name, company_domain, company_name, linkedin_url, or email. When set, this replaces Contacts. Up to 10,000 contacts. |
+| `contacts_csv_url` | string | Optional. A public link to a CSV file with a header row using the same column names. When set, this replaces Contacts, and adds to the dataset list if both are set. Up to 10,000 contacts. |
+| `attempt_catch_all` | boolean | Off by default. The Apify platform blocks outbound SMTP (port 25), so here catch_all_risk is read from the verifier verdicts. Turn this on only on a runner that allows port 25; each domain is then probed once per run, the Domain Deliverability Checker way. |
 | `providerKeys` | object | Your own keys, by provider name. Validated for free before any paid call. |
 | `providerOrder` | string[] | Registry entry ids in call order. Empty means the actor's default chain. |
 | `verificationOrder` | string[] | Verifier entry ids in order. Empty means the actor's default. |

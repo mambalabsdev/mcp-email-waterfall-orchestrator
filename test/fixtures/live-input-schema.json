@@ -1,9 +1,9 @@
 {
   "_provenance": {
     "actorId": "OT6xqTFThC0Rjf7Zj",
-    "buildId": "kHY11ADQZXfE8enKP",
-    "buildNumber": "0.0.11",
-    "readAt": "2026-10-05T15:41:12.127Z"
+    "buildId": "ieFtLXm3lGT3QtqA5",
+    "buildNumber": "0.0.33",
+    "readAt": "2026-11-29T10:15:41.987Z"
   },
   "title": "Email Waterfall and Verification Orchestrator",
   "description": "Finds a work email for each contact by calling a chain of finder providers on YOUR OWN API keys, verifies the result, and returns real per-provider spend attribution. Bring your own keys: Mamba Labs supplies none and never sees your credits.",
@@ -18,10 +18,26 @@
       "prefill": [],
       "default": []
     },
+    "contacts_dataset_id": {
+      "title": "Contacts from an Apify dataset",
+      "type": "string",
+      "editor": "resourcePicker",
+      "resourceType": "dataset",
+      "resourcePermissions": [
+        "READ"
+      ],
+      "description": "Optional. An Apify dataset whose items carry full_name, first_name and last_name, company_domain, company_name, linkedin_url, or email. When set, this replaces Contacts. Up to 10,000 contacts."
+    },
+    "contacts_csv_url": {
+      "title": "Contacts from a CSV URL",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional. A public link to a CSV file with a header row using the same column names. When set, this replaces Contacts, and adds to the dataset list if both are set. Up to 10,000 contacts."
+    },
     "providerKeys": {
       "title": "Your provider API keys",
       "type": "object",
-      "description": "Your own keys, by provider name: findymail, prospeo, icypeas, bounceban. Every key is validated for free before any paid call, and a provider with no usable key is dropped from the chain and reported rather than failing the run. With no keys at all the actor completes, explains what was unavailable and charges nothing.",
+      "description": "Your own keys, by provider name: findymail, prospeo, icypeas, reoon, bounceban. Every key is validated for free before any paid call, and a provider with no usable key is dropped from the chain and reported rather than failing the run. With no keys at all the actor completes, explains what was unavailable and charges nothing.",
       "editor": "json",
       "isSecret": true
     },
@@ -36,7 +52,7 @@
     "verificationOrder": {
       "title": "Verification order",
       "type": "array",
-      "description": "Verifier entry ids in order. Default is bounceban.verify_email#email. Verification runs after EACH finder that returns an address, not once at the end, because providers do not agree on what found means.",
+      "description": "Verifier entry ids in order. Default is reoon.verify_email#email then bounceban.verify_email#email. Verification runs after EACH finder that returns an address, not once at the end, because providers do not agree on what found means.",
       "editor": "stringList",
       "prefill": [],
       "default": []
@@ -75,11 +91,12 @@
       "prefill": 4,
       "default": 4
     },
-    "source_tag": {
-      "title": "Source Tag",
-      "type": "string",
-      "description": "Internal attribution tag set by Mamba Labs on published task examples. Not required, and nothing depends on it. Leave it empty.",
-      "editor": "hidden"
+    "attempt_catch_all": {
+      "title": "Attempt the SMTP catch-all probe",
+      "type": "boolean",
+      "description": "Off by default. The Apify platform blocks outbound SMTP (port 25), so here catch_all_risk is read from the verifier verdicts. Turn this on only on a runner that allows port 25; each domain is then probed once per run, the Domain Deliverability Checker way.",
+      "default": false,
+      "editor": "checkbox"
     },
     "max_charge_usd": {
       "title": "Maximum charge for this run (USD)",
@@ -87,6 +104,12 @@
       "editor": "number",
       "minimum": 0,
       "description": "Optional. The run stops before any charge that would take this run past this amount, and saves every row already paid for. Leave empty to rely only on the maximum cost per run set in Apify, which the run also honors."
+    },
+    "source_tag": {
+      "title": "Source Tag",
+      "type": "string",
+      "description": "Internal attribution tag set by Mamba Labs on published task examples. Not required, and nothing depends on it. Leave it empty.",
+      "editor": "hidden"
     }
   },
   "required": []

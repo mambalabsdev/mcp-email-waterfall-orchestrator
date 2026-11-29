@@ -237,6 +237,9 @@ server.registerTool(
       openWorldHint: true,
     },
     inputSchema: {
+      contacts_dataset_id: z.string().optional().describe("Optional. An Apify dataset whose items carry full_name, first_name and last_name, company_domain, company_name, linkedin_url, or email. When set, this replaces Contacts. Up to 10,000 contacts."),
+      contacts_csv_url: z.string().optional().describe("Optional. A public link to a CSV file with a header row using the same column names. When set, this replaces Contacts, and adds to the dataset list if both are set. Up to 10,000 contacts."),
+      attempt_catch_all: z.boolean().optional().describe("Off by default. The Apify platform blocks outbound SMTP (port 25), so here catch_all_risk is read from the verifier verdicts. Turn this on only on a runner that allows port 25; each domain is then probed once per run, the Domain Deliverability Checker way."),
       max_charge_usd: z.number().min(0).optional().describe("Optional. The run stops before any charge that would take this run past this amount, and saves every row already paid for. Leave empty to rely only on the maximum cost per run set in Apify, which the run also honors."),
       // Optional, because the actor's own input schema marks nothing required
       // and defaults contacts to []. Requiring it here made the actor's own
@@ -283,7 +286,7 @@ server.registerTool(
         .describe("Advisory only. Real pacing comes from each endpoint's own documented rate limits, which are multi-window and per endpoint, so this cannot exceed them."),
     },
   },
-  async ({ contacts, providerKeys, providerOrder, verificationOrder, maxContacts, maxProviderUnits, providerRates, concurrencyHint, max_charge_usd }) => {
+  async ({ contacts, providerKeys, providerOrder, verificationOrder, maxContacts, maxProviderUnits, providerRates, concurrencyHint, max_charge_usd, contacts_dataset_id, contacts_csv_url, attempt_catch_all }) => {
     // No local rejection of an empty or absent contacts list. Measured
     // 2026-08-13 against the live actor with its own prefill input: it returns
     // a summary row naming what was unavailable and states that nothing was
@@ -293,6 +296,9 @@ server.registerTool(
       "OT6xqTFThC0Rjf7Zj",
       "Work Email Waterfall",
       compact({
+        contacts_dataset_id,
+        contacts_csv_url,
+        attempt_catch_all,
         max_charge_usd,
         contacts,
         providerKeys,
