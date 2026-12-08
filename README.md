@@ -1,6 +1,6 @@
 # Work Email Waterfall MCP Server
 
-[![Glama score](https://glama.ai/mcp/servers/mambalabsdev/mcp-email-waterfall-orchestrator/badges/score.svg)](https://glama.ai/mcp/servers/mambalabsdev/mcp-email-waterfall-orchestrator)
+[![Glama score](https://glama.ai/mcp/servers/mambalabsdev/mcp-email-waterfall-orchestrator/badges/score.svg)](https://glama.ai/mcp/servers/mambalabsdev/mcp-email-waterfall-orchestrator) <a href="https://serverdex.io/server/com-mambabuilt-mcp-email-waterfall-orchestrator?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Email Waterfall Orchestrator: listed on Serverdex" width="123" height="40" loading="lazy"></a>
 
 [![npm](https://img.shields.io/npm/v/@mambalabsdev/mcp-email-waterfall-orchestrator)](https://www.npmjs.com/package/@mambalabsdev/mcp-email-waterfall-orchestrator)
 [![MCP](https://img.shields.io/badge/MCP-server-blue)](https://modelcontextprotocol.io)
