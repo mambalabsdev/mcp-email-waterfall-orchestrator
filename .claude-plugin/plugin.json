@@ -1,0 +1,48 @@
+{
+  "name": "mamba-email-waterfall-orchestrator",
+  "displayName": "Work Email Waterfall Finder and Verifier",
+  "version": "1.2.3",
+  "description": "MCP server for the Mamba Labs Work Email Waterfall actor on Apify. Give it contacts and your own provider API keys and it finds a work email for each, verifies it, and returns real per-provider spend attribution as flat Clay-ready JSON.",
+  "author": {
+    "name": "Mamba Labs",
+    "email": "labs@mambamindsetgrowth.com",
+    "url": "https://mambabuilt.com"
+  },
+  "homepage": "https://mambabuilt.com/servers/email-waterfall-orchestrator",
+  "repository": "https://github.com/mambalabsdev/mcp-email-waterfall-orchestrator",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "email-finder",
+    "email-verification",
+    "waterfall",
+    "byok",
+    "lead-generation",
+    "apify",
+    "clay"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://mambabuilt.com/servers/email-waterfall-orchestrator",
+  "supportUrl": "https://github.com/mambalabsdev/mcp-email-waterfall-orchestrator/issues",
+  "userConfig": {
+    "apify_token": {
+      "type": "string",
+      "title": "Apify API token",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "mamba-email-waterfall-orchestrator": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-email-waterfall-orchestrator@1.2.3"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${user_config.apify_token}"
+      }
+    }
+  }
+}
