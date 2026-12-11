@@ -16,7 +16,7 @@ Give it contacts and your own provider API keys. It finds a work email for each,
 
 `find_work_email`
 
-Returns one flat row per contact, misses included, plus a summary row carrying the run totals: the address found, which provider found it, its position in the chain, every provider attempted, the verification verdict and its source, and the provider units spent.
+Returns one flat row per contact, misses included, plus a summary row carrying the run totals: the address found, which provider found it, its position in the chain, every provider attempted, the verification verdict and its source, and the provider units spent. The summary row also carries `provider_hit_rates_json` (calls, hits, units, and hit rate per provider) and `cost_per_found_email_usd` (from the `providerRates` you supply).
 
 ## Bring your own keys
 
