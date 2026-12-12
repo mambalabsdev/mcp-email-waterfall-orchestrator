@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@mambalabsdev/mcp-email-waterfall-orchestrator@1.2.3"
+        "@mambalabsdev/mcp-email-waterfall-orchestrator@1.2.5"
       ],
       "env": {
         "APIFY_TOKEN": "your-apify-token"
